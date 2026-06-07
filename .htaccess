@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?page=$1 [QSA,L]
+
+# Deny direct access to uploads
+<FilesMatch "\.(pdf|jpg|png)$">
+    Require all denied
+</FilesMatch>
